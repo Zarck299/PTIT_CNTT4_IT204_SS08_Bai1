@@ -1,0 +1,10 @@
+Phân tích lỗi:
+1.Lọt khoảng trắng vào Database:
+    - Do đang sử dụng @NotNull hoặc @NotEmpty
+    - Tuy nhiên " " không phải là chuỗi rỗng và không rỗng về mặt độ dài
+ => chưa validate “blank” (chuỗi chỉ chứa khoảng trắng)
+2.Không chặn được request từ Postman
+    - Thiếu @Valid trong Controller
+    - Không xử lý BindingResult
+ => Kết luận: Thiếu @Valid → không validate
+              Thiếu BindingResult → không bắt lỗi → crash
